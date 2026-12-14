@@ -39,3 +39,7 @@ de Docker, la communication entre plusieurs conteneurs,
 la supervision réseau et les tests automatisés.
 
 Il s'agit d'un projet réalisé dans un environnement local.
+
+## Aperçu
+
+![Tableau de bord Infra Monitor](docs/dashboard.png)
