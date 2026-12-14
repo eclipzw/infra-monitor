@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infra Monitor</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101113;color:#eee;font:15px system-ui;margin:0;padding:32px}
+main{max-width:1100px;margin:auto}
+h1{font-size:30px}
+h2{font-size:18px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card,section{background:#191b1e;border:1px solid #303238;border-radius:8px;padding:20px}
+section{margin-top:20px;overflow-x:auto}
+.metric{font-size:32px;font-weight:bold}
+.up{color:#4ade80}
+.down{color:#f87171}
+.muted{color:#999}
+table{width:100%;border-collapse:collapse}
+td,th{padding:14px;text-align:left;border-bottom:1px solid #303238}
+th{color:#999}
+@media(max-width:600px){.metrics{grid-template-columns:1fr}body{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Infra Monitor</h1>
+<p class="muted" id="updated">Loading monitoring data...</p>
+
+<div class="metrics">
+<div class="card">Services<div class="metric" id="total">0</div></div>
+<div class="card">Operational<div class="metric up" id="online">0</div></div>
+<div class="card">Unavailable<div class="metric down" id="offline">0</div></div>
+</div>
+
+<section>
+<h2>Service status</h2>
+<table>
+<thead><tr><th>Service</th><th>Protocol</th><th>Status</th><th>Latency</th></tr></thead>
+<tbody id="services"></tbody>
+</table>
+</section>
+
+<section>
+<h2>Recent incidents</h2>
+<table>
+<thead><tr><th>Time</th><th>Service</th><th>Previous</th><th>Current</th></tr></thead>
+<tbody id="incidents"></tbody>
+</table>
+</section>
+</main>
+
+<script>
+function renderRows(id, rows) {
+    const tbody = document.getElementById(id);
+    tbody.replaceChildren();
+
+    rows.forEach(values => {
+        const row = document.createElement("tr");
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            if (value === "UP") cell.className = "up";
+            if (value === "DOWN") cell.className = "down";
+            row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+    });
+}
+
+async function refresh() {
+    try {
+        const response = await fetch("/api/status");
+        if (!response.ok) throw new Error("API unavailable");
+        const data = await response.json();
+
+        document.getElementById("total").textContent = data.services.length;
+        document.getElementById("online").textContent =
+            data.services.filter(s => s.status === "UP").length;
+        document.getElementById("offline").textContent =
+            data.services.filter(s => s.status === "DOWN").length;
+
+        renderRows("services", data.services.map(s => [
+            s.service, s.type, s.status, `${s.latency_ms} ms`
+        ]));
+
+        renderRows("incidents", [...data.incidents].reverse().map(i => [
+            new Date(i.timestamp).toLocaleString(),
+            i.service, i.previous_status, i.new_status
+        ]));
+
+        document.getElementById("updated").textContent =
+            "Last refresh: " + new Date().toLocaleTimeString();
+
+    } catch (error) {
+        document.getElementById("updated").textContent = error.message;
+    }
+}
+
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

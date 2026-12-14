@@ -1,0 +1,15 @@
+{
+    "services": [
+        {
+            "name": "Web Server",
+            "type": "http",
+            "url": "http://127.0.0.1:8000"
+        },
+        {
+            "name": "Web Port",
+            "type": "tcp",
+            "host": "127.0.0.1",
+            "port": 8000
+        }
+    ]
+}

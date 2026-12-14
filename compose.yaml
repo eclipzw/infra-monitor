@@ -1,0 +1,32 @@
+services:
+  demo:
+    build: .
+    command: python -m http.server 8000 --bind 0.0.0.0 --directory demo-service
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  monitor:
+    build: .
+    command: python watch.py
+    depends_on:
+      demo:
+        condition: service_healthy
+    volumes:
+      - ./config.docker.json:/app/config.json:ro
+      - monitoring_logs:/app/logs
+
+  dashboard:
+    build: .
+    command: python dashboard.py
+    environment:
+      DASHBOARD_HOST: "0.0.0.0"
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - monitoring_logs:/app/logs
+
+volumes:
+  monitoring_logs:
