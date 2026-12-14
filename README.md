@@ -1,45 +1,27 @@
 ﻿# Infra Monitor
 
-J'ai créé ce projet pour apprendre à superviser des services
-et à détecter des problèmes sur une infrastructure.
+Petit outil de supervision réseau développé en Python pour vérifier la disponibilité de services HTTP et TCP.
 
-## Fonctionnement
+Les vérifications sont effectuées régulièrement et les résultats sont enregistrés dans des fichiers CSV.
 
-Le programme vérifie si les services HTTP et TCP sont accessibles
-et mesure leur temps de réponse toutes les cinq secondes.
+Un tableau de bord permet de consulter les services et les incidents.
 
-Lorsqu'un service ne répond plus, un incident est enregistré.
-Les résultats sont accessibles depuis un tableau de bord web.
-
-## Technologies utilisées
-
-- Python
-- HTML, CSS et JavaScript
-- Docker et Docker Compose
-- GitHub Actions
-
-## Installation
+## Lancement
 
     docker compose up -d --build
 
-Le tableau de bord est accessible sur http://127.0.0.1:8081
+Le tableau de bord est disponible sur http://127.0.0.1:8081
 
-## Tests
+## Simulation de panne
 
-J'ai testé le fonctionnement de l'application en arrêtant
-et en redémarrant un conteneur pour simuler une panne.
+Pour vérifier le fonctionnement du programme, j'ai arrêté le conteneur de démonstration puis je l'ai redémarré.
 
-J'ai également ajouté cinq tests automatisés qui permettent
-de vérifier le fonctionnement du programme.
+Le programme a bien détecté la panne et le retour du service.
 
-## Ce que j'ai appris
-
-Ce projet m'a permis de mieux comprendre le fonctionnement
-de Docker, la communication entre plusieurs conteneurs,
-la supervision réseau et les tests automatisés.
-
-Il s'agit d'un projet réalisé dans un environnement local.
+J'ai également rencontré une erreur 404 lors de l'ouverture du tableau de bord, liée aux paramètres présents dans l'URL.
 
 ## Aperçu
 
-![Tableau de bord Infra Monitor](docs/dashboard.png)
+![Tableau de bord](docs/dashboard.png)
+
+Les résultats des tests sont disponibles dans le dossier docs.
