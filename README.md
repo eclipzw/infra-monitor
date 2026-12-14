@@ -1,42 +1,41 @@
 ﻿# Infra Monitor
 
-Infrastructure monitoring application developed in Python.
+J'ai créé ce projet pour apprendre à superviser des services
+et à détecter des problèmes sur une infrastructure.
 
-## Features
-- HTTP and TCP health checks
-- Continuous service monitoring
-- Response time measurement
-- Incident detection and recovery tracking
-- Web dashboard
-- Docker Compose deployment
-- Automated unit tests
+## Fonctionnement
 
-## Architecture
-Three containers: demo service, monitor and dashboard.
-The monitoring data is stored in a shared Docker volume.
+Le programme vérifie si les services HTTP et TCP sont accessibles
+et mesure leur temps de réponse toutes les cinq secondes.
 
-## Deployment
+Lorsqu'un service ne répond plus, un incident est enregistré.
+Les résultats sont accessibles depuis un tableau de bord web.
+
+## Technologies utilisées
+
+- Python
+- HTML, CSS et JavaScript
+- Docker et Docker Compose
+- GitHub Actions
+
+## Installation
 
     docker compose up -d --build
 
-Dashboard: http://127.0.0.1:8081
+Le tableau de bord est accessible sur http://127.0.0.1:8081
 
 ## Tests
 
-    python -m unittest discover -s tests -v
+J'ai testé le fonctionnement de l'application en arrêtant
+et en redémarrant un conteneur pour simuler une panne.
 
-Five tests passed locally and inside Docker.
+J'ai également ajouté cinq tests automatisés qui permettent
+de vérifier le fonctionnement du programme.
 
-## Incident simulation
+## Ce que j'ai appris
 
-    docker compose stop demo
-    docker compose start demo
+Ce projet m'a permis de mieux comprendre le fonctionnement
+de Docker, la communication entre plusieurs conteneurs,
+la supervision réseau et les tests automatisés.
 
-Test results are available in the docs directory.
-
-## Technologies
-Python, JavaScript, Docker Compose, GitHub Actions.
-
-## Limitations
-Local learning project without production authentication
-or long-term monitoring storage.
+Il s'agit d'un projet réalisé dans un environnement local.
